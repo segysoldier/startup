@@ -13,3 +13,9 @@ This is the public record of the decisions, experiments, and next actions for th
 **Website.** Start with a small static site and a no-cost hosting option. GitHub stores the source and Cloudflare Pages is the intended host. The company name, business email, and WhatsApp number are open decisions.
 
 **Next evidence.** Review recent examples with a prospective customer, establish the current effort, and agree on the result that would make a paid pilot worthwhile.
+
+### Short video experiment
+
+Test a short vertical video for furniture business owners and estimators. Open with the manual quotation problem, show a sample request becoming a review-ready draft, and invite viewers who do this work by hand to send a message about their workflow. Compare a direct question with a second opening about time spent finding product details.
+
+Start with feedback from ten relevant people. For public posts, track whether viewers stay past the opening, what work they mention in replies, and whether qualified conversations lead to discovery calls. Use a fictional quotation in the draft. Share measured results only when the comparison is verified and approved for public use.
