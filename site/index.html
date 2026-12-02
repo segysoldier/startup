@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Practical workflow automation for small businesses, starting with furniture quotations.">
+  <title>Yaman Kaithwas · Workflow Automation</title>
+  <link rel="stylesheet" href="style.css">
+  <script src="demo.js" defer></script>
+</head>
+<body>
+  <header class="wrap header">
+    <a class="brand" href="#">Yaman Kaithwas<span>.</span></a>
+    <nav aria-label="Main navigation"><a href="#work">Work</a><a href="#demo">Try the demo</a><a href="#pilot">How I work</a></nav>
+  </header>
+  <main>
+    <section class="wrap hero" aria-labelledby="title">
+      <div class="intro">
+        <p class="eyebrow">Workflow automation for small businesses</p>
+        <h1 id="title">Make quoting <em>less work.</em></h1>
+        <p class="lead">Turn furniture enquiries into quotes your team can review. Spend less time looking up product details and copying numbers into spreadsheets.</p>
+        <a class="button" href="#demo">Try a sample quote</a>
+      </div>
+      <section class="quote" id="demo" aria-labelledby="demo-title">
+        <div class="quote-header">
+          <p class="eyebrow">Interactive demo</p>
+          <h2 id="demo-title">Build a furniture quote</h2>
+          <p>Choose a product and quantity to preview a draft with sample prices.</p>
+        </div>
+        <div class="fields">
+          <label>Product<select id="product"><option value="chair">Dining chair</option><option value="table">Coffee table</option><option value="bench">Entryway bench</option></select></label>
+          <label>Quantity<input id="quantity" type="number" min="1" max="100" step="1" value="4" required></label>
+        </div>
+        <div class="summary" aria-live="polite" aria-atomic="true">
+          <div><span id="line-item">4 × Dining chair</span><span id="unit-price">₹4,500 each</span></div>
+          <div class="total"><span>Draft subtotal</span><strong id="subtotal">₹18,000</strong></div>
+        </div>
+        <p class="note" id="quote-note">Sample pricing in INR. Taxes and delivery excluded.</p>
+        <details class="workflow">
+          <summary>See how the draft was prepared</summary>
+          <ol>
+            <li><strong>Enquiry received</strong><span>Use the selected product and quantity as the sample enquiry.</span></li>
+            <li><strong>Price looked up</strong><span>Match the product against the demo catalogue and record its unit price.</span></li>
+            <li><strong>Review required</strong><span>Check quantities, taxes and delivery before sending a real quote.</span></li>
+          </ol>
+        </details>
+      </section>
+    </section>
+    <section class="wrap work" id="work" aria-labelledby="work-title">
+      <p class="eyebrow">Selected work</p>
+      <h2 id="work-title">Tools for furniture teams.</h2>
+      <div class="projects">
+        <article class="project">
+          <h3>Furniture quotation</h3>
+          <p>Turn product selections and quantities into an itemized draft an estimator can check before sending.</p>
+          <a href="#demo">Try the quotation demo</a>
+        </article>
+        <article class="project">
+          <h3>Furniture drawing</h3>
+          <p>Document dimensions in a drawing that the workshop can review before production.</p>
+          <figure class="drawing">
+            <div class="bench-drawing" aria-hidden="true"><span>1,200 mm</span></div>
+            <figcaption>Illustrative bench elevation · 1,200 mm wide</figcaption>
+          </figure>
+          <a href="https://github.com/segysoldier/2d_draft_autocad_with_claude">View the drawing project on GitHub</a>
+        </article>
+      </div>
+    </section>
+    <section class="process" id="pilot" aria-labelledby="pilot-title">
+      <div class="wrap">
+        <p class="eyebrow">How I work</p>
+        <h2 id="pilot-title">Start with one workflow.</h2>
+        <ol>
+          <li><h3>Walk through the work</h3><p>Show me a recent quote and where your team spends time preparing it.</p></li>
+          <li><h3>Run a paid pilot</h3><p>Agree on a fixed scope and compare the new process with how you work today.</p></li>
+          <li><h3>Set up your team</h3><p>Put the workflow in place and train the people who will use it.</p></li>
+        </ol>
+      </div>
+    </section>
+  </main>
+  <footer class="wrap footer">Yaman Kaithwas <a href="https://github.com/segysoldier">GitHub profile</a></footer>
+</body>
+</html>
