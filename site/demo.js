@@ -84,7 +84,7 @@ function downloadText(name, text) {
 document.querySelector("#save-quote").addEventListener("click", () => {
   const item = catalogue[product.value];
   const lines = [
-    "Sample furniture quotation · Yaman Kaithwas",
+    "Sample furniture quotation · Workflow Automation Studio",
     lineItem.textContent, unitPrice.textContent, "Subtotal: " + subtotal.textContent,
     "Area: " + item.area, "Dimensions: " + item.size, "Material and finish: " + item.material,
     "Top / seat: " + item.top, "Bottom / base: " + item.base,
@@ -114,7 +114,7 @@ drawings.addEventListener("input", updateEstimate);
 hourCost.addEventListener("input", updateEstimate);
 saveEstimate.addEventListener("click", () => {
   downloadText("drafting-time-estimate.txt", [
-    "Monthly drafting estimate · Yaman Kaithwas",
+    "Monthly drafting estimate · Workflow Automation Studio",
     `Inputs: ${drawings.value} drawings per month at INR ${hourCost.value} per hour.`,
     "Based on founder-reported times of about 180 minutes manually and 10 minutes assisted per comparable drawing.",
     estimateResult.textContent,
