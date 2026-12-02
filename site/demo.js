@@ -30,3 +30,37 @@ function updateQuote() {
 product.addEventListener("change", updateQuote);
 quantity.addEventListener("input", updateQuote);
 updateQuote();
+
+const orderStatus = document.querySelector("#order-status");
+const advanceOrder = document.querySelector("#advance-order");
+advanceOrder.addEventListener("click", () => {
+  if (orderStatus.textContent === "Preparing") {
+    orderStatus.textContent = "Out for delivery";
+    advanceOrder.textContent = "Mark chowmein delivered";
+    return;
+  }
+
+  orderStatus.textContent = "Delivered";
+  advanceOrder.textContent = "Chowmein delivered";
+  advanceOrder.disabled = true;
+});
+
+const briefForm = document.querySelector("#brief-form");
+briefForm.addEventListener("submit", (event) => {
+  event.preventDefault();
+  const data = new FormData(briefForm);
+  const brief = [
+    "Workflow automation brief",
+    "",
+    `Business type: ${data.get("business").trim()}`,
+    "",
+    data.get("problem").trim(),
+  ].join("\n");
+  const file = new Blob([brief], { type: "text/plain;charset=utf-8" });
+  const url = URL.createObjectURL(file);
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = "workflow-brief.txt";
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
