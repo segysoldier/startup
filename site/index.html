@@ -3,25 +3,75 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="description" content="Practical workflow automation for small businesses, starting with furniture quotations.">
-  <title>Yaman Kaithwas · Workflow Automation</title>
+  <meta name="description" content="See Yaman Kaithwas’s completed automation projects for furniture drafting, quotations, custom CRM and school operations. Try the workflow demos.">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Yaman Kaithwas · Workflow Automation Studio">
+  <meta property="og:description" content="See how a ChatGPT-assisted furniture drafting workflow went from about three hours to ten minutes. Explore more completed projects and interactive demos.">
+  <meta name="theme-color" content="#19191f">
+  <title>Workflow Automation Studio | Yaman Kaithwas</title>
   <link rel="stylesheet" href="style.css">
   <script src="demo.js" defer></script>
 </head>
 <body>
   <header class="wrap header">
     <a class="brand" href="#">Yaman Kaithwas<span>.</span></a>
-    <nav aria-label="Main navigation"><a href="#work">Our work</a><a href="#industries">Industries</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a class="button" href="#contact">Tell me your problem</a></nav>
+    <nav aria-label="Main navigation"><a href="#work">Case studies</a><a href="#demos">Demos</a><a href="#pilot">Process</a><a class="button" href="#contact">Start a project</a></nav>
   </header>
   <main>
     <section class="wrap hero" aria-labelledby="title">
       <div class="intro">
-        <p class="eyebrow">Workflow automation for small businesses</p>
-        <h1 id="title">Stop doing it by hand. <em>Let it run itself.</em></h1>
-        <p class="lead">I build practical systems for small businesses to handle quotations, orders, follow-ups and records. We start with one workflow your team repeats every week.</p>
-        <a class="button" href="#contact">Tell me your problem</a>
-        <a class="text-link" href="#work">See the demos</a>
+        <p class="eyebrow">Automation for small businesses</p>
+        <h1 id="title">Give your team time <em>back.</em></h1>
+        <p class="lead">I build tools that reduce repetitive work, from furniture drawings and quotations to sales follow-ups and school administration.</p>
+        <a class="button" href="#work">See completed projects</a>
+        <a class="text-link" href="#demos">Try the demos</a>
       </div>
+      <figure class="hero-proof">
+        <div class="proof-label"><span>Furniture drafting</span><span>Sample elevation</span></div>
+        <div class="blueprint" aria-hidden="true">
+          <div class="bench-drawing"><span>1,200 mm</span></div>
+        </div>
+        <figcaption>
+          <div class="measurement"><div><small>Manual drafting</small><strong>~3 hr</strong></div><div><small>ChatGPT-assisted</small><strong>~10 min</strong></div></div>
+          <p>Founder-reported timing for preparing one furniture drawing.</p>
+        </figcaption>
+      </figure>
+    </section>
+    <section class="wrap work case-studies" id="work" aria-labelledby="work-title">
+      <p class="eyebrow">Completed projects</p>
+      <h2 id="work-title">What I’ve built.</h2>
+      <div class="projects">
+        <article class="project">
+          <p class="eyebrow">Furniture manufacturing</p>
+          <h3>ChatGPT-assisted 2D drafting</h3>
+          <p class="price">~2 hr 50 min saved per drawing</p>
+          <p>Preparing a drawing by hand took about three hours. With the ChatGPT-assisted workflow, it took about ten minutes in my comparison. The workshop can review the drawing and dimensions before production.</p>
+          <a href="https://github.com/segysoldier/2d_draft_autocad_with_claude">View the drafting project on GitHub</a>
+        </article>
+        <article class="project">
+          <p class="eyebrow">Furniture estimating</p>
+          <h3>Excel quotation workflow</h3>
+          <p class="price">~6 hr manual baseline for 50 items</p>
+          <p>Each item needed a furniture type, project area, overall dimensions, material, finish, and details for the top and bottom. I built a workflow around those specifications to prepare a quotation for estimator review.</p>
+          <a href="#demo">Try the sample quotation</a>
+        </article>
+        <article class="project">
+          <p class="eyebrow">Sales operations</p>
+          <h3>Custom CRM and lead tracking</h3>
+          <p>I delivered CRMs tailored to each company's sales workflow. Teams can track enquiries, see the current stage and know what needs a follow-up.</p>
+          <p>Example stages for furniture sales include enquiry, specifications, quotation and follow-up. For real estate, a site visit can be a separate stage.</p>
+        </article>
+        <article class="project">
+          <p class="eyebrow">Schools and coaching institutes</p>
+          <h3>Fee reminders and parent updates</h3>
+          <p>I built a workflow to send due-date reminders, help staff follow up on fees, and share marks directly with parents. Teachers and parents can use those updates to discuss student progress.</p>
+        </article>
+      </div>
+    </section>
+    <section class="wrap demo-gallery" id="demos" aria-labelledby="demos-title">
+      <p class="eyebrow">Hands-on previews</p>
+      <h2 id="demos-title">Try a workflow.</h2>
+      <div class="demo-grid">
       <section class="order-board" aria-labelledby="orders-title">
         <p class="eyebrow">Food cart · Interactive demo</p>
         <h2 id="orders-title">Today's pre-orders</h2>
@@ -33,8 +83,6 @@
         <button class="button" id="advance-order" type="button">Dispatch chowmein</button>
         <p class="note">Sample orders. Changes reset when you reload.</p>
       </section>
-    </section>
-    <section class="wrap quote-section" aria-label="Furniture quotation demo">
       <section class="quote" id="demo" aria-labelledby="demo-title">
         <div class="quote-header">
           <p class="eyebrow">Interactive demo</p>
@@ -51,7 +99,14 @@
         </div>
         <p class="note" id="quote-note">Sample pricing in INR. Taxes and delivery excluded.</p>
         <details class="workflow">
-          <summary>See how the draft was prepared</summary>
+          <summary>View item specifications and review steps</summary>
+          <dl class="specifications">
+            <div><dt>Area</dt><dd id="spec-area">Dining room</dd></div>
+            <div><dt>Overall dimensions</dt><dd id="spec-size">460 × 520 × 850 mm</dd></div>
+            <div><dt>Material and finish</dt><dd id="spec-material">Oak, clear matte</dd></div>
+            <div><dt>Top / seat</dt><dd id="spec-top">Solid oak seat</dd></div>
+            <div><dt>Bottom / base</dt><dd id="spec-base">Four solid oak legs</dd></div>
+          </dl>
           <ol>
             <li><strong>Enquiry received</strong><span>Use the selected product and quantity as the sample enquiry.</span></li>
             <li><strong>Price looked up</strong><span>Match the product against the demo catalogue and record its unit price.</span></li>
@@ -59,30 +114,6 @@
           </ol>
         </details>
       </section>
-    </section>
-    <section class="wrap work" id="work" aria-labelledby="work-title">
-      <p class="eyebrow">Selected work</p>
-      <h2 id="work-title">Tools for furniture teams.</h2>
-      <div class="projects">
-        <article class="project">
-          <h3>Food-cart pre-orders</h3>
-          <p>Group orders by time and pickup gate so the cart owner and delivery helper can see what to prepare, dispatch and hand over.</p>
-          <a href="#orders-title">Try the sample order board</a>
-        </article>
-        <article class="project">
-          <h3>Furniture quotation</h3>
-          <p>Turn product selections and quantities into an itemized draft an estimator can check before sending.</p>
-          <a href="#demo">Try the quotation demo</a>
-        </article>
-        <article class="project">
-          <h3>Furniture drawing</h3>
-          <p>Document dimensions in a drawing that the workshop can review before production.</p>
-          <figure class="drawing">
-            <div class="bench-drawing" aria-hidden="true"><span>1,200 mm</span></div>
-            <figcaption>Illustrative bench elevation · 1,200 mm wide</figcaption>
-          </figure>
-          <a href="https://github.com/segysoldier/2d_draft_autocad_with_claude">View the drawing project on GitHub</a>
-        </article>
       </div>
     </section>
     <section class="wrap work" id="industries" aria-labelledby="industries-title">
@@ -91,7 +122,7 @@
       <div class="projects catalogue">
         <article class="project"><h3>Furniture & interiors</h3><p>Quotations, cost estimates and order tracking.</p></article>
         <article class="project"><h3>Food carts & tiffin services</h3><p>Pre-orders, delivery lists and daily sales records.</p></article>
-        <article class="project"><h3>Coaching institutes</h3><p>Enquiry follow-ups, demo bookings and fee reminders.</p></article>
+        <article class="project"><h3>Schools & coaching institutes</h3><p>Send fee due-date reminders, track payments and share marks and progress privately with the right parent or guardian. Give teachers and parents a clear way to follow up.</p></article>
         <article class="project"><h3>Real estate</h3><p>Lead tracking, site visits and follow-ups.</p></article>
         <article class="project"><h3>Clinics</h3><p>Appointment scheduling and reminders.</p></article>
         <article class="project"><h3>Accounting firms</h3><p>Document collection and reconciliation support.</p></article>
@@ -133,13 +164,13 @@
         <p class="contact-copy">Identify one task you repeat, what takes the most time, and what a better result would look like.</p>
         <form class="brief" id="brief-form">
           <label>Business type<input name="business" maxlength="120" required></label>
-          <label>Workflow to improve<textarea name="problem" rows="4" maxlength="1000" required></textarea></label>
-          <button class="button" type="submit">Download my brief</button>
-          <p class="note">This downloads a text draft you can share yourself.</p>
+          <label>Workflow to improve<textarea name="problem" rows="4" maxlength="1000" required aria-describedby="brief-data-note"></textarea></label>
+          <button class="button" type="submit" disabled>Download my brief</button>
+          <p class="note" id="brief-data-note">Use a general description. The form creates a text file on your device and sends nothing to a server.</p>
         </form>
       </div>
     </section>
   </main>
-  <footer class="wrap footer">Yaman Kaithwas <a href="https://github.com/segysoldier">GitHub profile</a></footer>
+  <footer class="wrap footer"><span>Yaman Kaithwas</span><nav aria-label="Footer"><a href="#industries">Industries</a><a href="#pricing">Pricing</a><a href="#faq">FAQ</a><a href="https://github.com/segysoldier">GitHub profile</a></nav></footer>
 </body>
 </html>

@@ -1,4 +1,8 @@
-const prices = { chair: 4500, table: 8200, bench: 6400 };
+const catalogue = {
+  chair: { price: 4500, area: "Dining room", size: "460 × 520 × 850 mm", material: "Oak, clear matte", top: "Solid oak seat", base: "Four solid oak legs" },
+  table: { price: 8200, area: "Living room", size: "900 × 500 × 420 mm", material: "Ash, natural satin", top: "Ash veneer over plywood", base: "Solid ash frame" },
+  bench: { price: 6400, area: "Entryway", size: "1,200 × 360 × 450 mm", material: "Rubberwood, clear matte", top: "Solid rubberwood seat", base: "Two timber supports" },
+};
 const rupees = new Intl.NumberFormat("en-IN", {
   style: "currency",
   currency: "INR",
@@ -10,13 +14,19 @@ const quantity = document.querySelector("#quantity");
 const lineItem = document.querySelector("#line-item");
 const unitPrice = document.querySelector("#unit-price");
 const subtotal = document.querySelector("#subtotal");
+const specifications = Object.fromEntries(
+  ["area", "size", "material", "top", "base"].map((field) => [field, document.querySelector(`#spec-${field}`)]),
+);
 
 function updateQuote() {
   const name = product.selectedOptions[0].textContent;
-  const price = prices[product.value];
+  const item = catalogue[product.value];
   const count = quantity.valueAsNumber;
 
-  unitPrice.textContent = `${rupees.format(price)} each`;
+  for (const [field, output] of Object.entries(specifications)) {
+    output.textContent = item[field];
+  }
+  unitPrice.textContent = `${rupees.format(item.price)} each`;
   if (!quantity.validity.valid) {
     lineItem.textContent = "Enter a whole quantity from 1 to 100.";
     subtotal.textContent = "—";
@@ -24,7 +34,7 @@ function updateQuote() {
   }
 
   lineItem.textContent = `${count} × ${name}`;
-  subtotal.textContent = rupees.format(price * count);
+  subtotal.textContent = rupees.format(item.price * count);
 }
 
 product.addEventListener("change", updateQuote);
@@ -46,6 +56,7 @@ advanceOrder.addEventListener("click", () => {
 });
 
 const briefForm = document.querySelector("#brief-form");
+briefForm.querySelector('button[type="submit"]').disabled = false;
 briefForm.addEventListener("submit", (event) => {
   event.preventDefault();
   const data = new FormData(briefForm);
