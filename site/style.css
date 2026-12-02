@@ -149,3 +149,63 @@ figcaption { font-size: .875rem; }
   .header { align-items: flex-start; flex-direction: column; }
   .catalogue, .demo-grid { grid-template-columns: 1fr; }
 }
+
+.hero {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background: radial-gradient(ellipse at 83% 25%, #664b3e 0%, transparent 42%),
+    radial-gradient(ellipse at 8% 100%, #323642, transparent 55%), #17171c;
+}
+.hero::before {
+  content: "";
+  pointer-events: none;
+  position: absolute;
+  inset: -15%;
+  z-index: -1;
+  background: repeating-linear-gradient(112deg, transparent 0 72px, #fff1 73px, transparent 74px 120px);
+  opacity: .3;
+  mask-image: linear-gradient(15deg, transparent, black);
+}
+.hero h1 em { color: #ffbd83; }
+.hero-proof {
+  background: linear-gradient(145deg, #33373a, #20252b 52%, #191e23);
+  border-color: #766e65;
+  box-shadow: 0 22px 48px #07090c66, inset 0 1px #fcdbb533;
+}
+.proof-label { font-family: ui-monospace, monospace; }
+.workbench {
+  margin: 16px 0 10px;
+  overflow: hidden;
+  border: 1px solid #ffffff26;
+  border-radius: 10px;
+  background: radial-gradient(ellipse at 50% 26%, #555454, #31383b 46%, #192328 90%);
+}
+#model { display: block; width: 100%; height: clamp(190px, 22vw, 290px); cursor: grab; touch-action: pan-y; }
+#model:active { cursor: grabbing; }
+.model-controls { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
+.model-controls[hidden] { display: none; }
+.model-controls button {
+  min-height: 38px; padding: 6px 12px; font: inherit; font-size: .875rem; color: #fff1df;
+  border: 1px solid #80776f; border-radius: 7px; background: #333638; cursor: pointer;
+}
+.model-controls button:hover, .model-controls button[aria-pressed="true"] { color: #221d17; background: #ffd5ab; }
+.model-controls button:focus-visible { outline: 3px solid #ffd5ab; outline-offset: 2px; }
+@media (prefers-reduced-motion: no-preference) {
+  .hero-proof { animation: unfold .85s cubic-bezier(.2,.75,.18,1) both; }
+  .hero::before { animation: drift 3s ease-out both; }
+  .project, .button { transition: transform .25s ease, box-shadow .25s ease; }
+  .project:focus-within { box-shadow: 0 12px 32px #1936291c; }
+  @supports (animation-timeline: view()) {
+    .case-studies .project, .demo-grid > section {
+      animation: appear linear both; animation-timeline: view(); animation-range: entry 0% entry 78%;
+    }
+  }
+  @media (hover: hover) {
+    .project:hover { transform: perspective(1100px) translateY(-4px) rotateX(1.5deg); box-shadow: 0 15px 32px #1936291a; }
+    .button:hover { transform: translateY(-2px); }
+  }
+}
+@keyframes unfold { from { opacity: 0; transform: perspective(1200px) rotateY(-10deg) translateY(16px); } }
+@keyframes drift { from { transform: translateX(-4%); opacity: .12; } }
+@keyframes appear { from { opacity: .52; translate: 0 18px; } to { opacity: 1; translate: 0; } }
