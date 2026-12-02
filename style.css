@@ -191,6 +191,11 @@ figcaption { font-size: .875rem; }
 }
 .model-controls button:hover, .model-controls button[aria-pressed="true"] { color: #221d17; background: #ffd5ab; }
 .model-controls button:focus-visible { outline: 3px solid #ffd5ab; outline-offset: 2px; }
+.estimate { background: #fff9f2; }
+.estimate .fields { max-width: 640px; }
+.estimate .estimate-result { padding: 16px; border-left: 4px solid var(--green); background: #eaf3ed; color: #152824; font-size: 1.1rem; font-weight: 650; }
+#save-quote { margin-top: 16px; }
+button:disabled { cursor: default; opacity: .65; }
 @media (prefers-reduced-motion: no-preference) {
   .hero-proof { animation: unfold .85s cubic-bezier(.2,.75,.18,1) both; }
   .hero::before { animation: drift 3s ease-out both; }

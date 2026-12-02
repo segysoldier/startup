@@ -52,6 +52,7 @@
           <h3>ChatGPT-assisted 2D drafting</h3>
           <p class="price">~2 hr 50 min saved per drawing</p>
           <p>Preparing a drawing by hand took about three hours. With the ChatGPT-assisted workflow, it took about ten minutes in my comparison. The workshop can review the drawing and dimensions before production.</p>
+          <p><a href="#estimate">Estimate the time your team could free up</a></p>
           <a href="https://github.com/segysoldier/2d_draft_autocad_with_claude">View the drafting project on GitHub</a>
         </article>
         <article class="project">
@@ -65,13 +66,29 @@
           <p class="eyebrow">Sales operations</p>
           <h3>Custom CRM and lead tracking</h3>
           <p>I delivered CRMs tailored to each company's sales workflow. Teams can track enquiries, see the current stage and know what needs a follow-up.</p>
-          <p>Example stages for furniture sales include enquiry, specifications, quotation and follow-up. For real estate, a site visit can be a separate stage.</p>
+          <p>Instead of searching old messages before each call, a salesperson can open the lead record and see the next action. Following up while a buyer is still interested gives the team a chance to win the order.</p>
+          <details class="workflow"><summary>See a sample lead record</summary><p><strong>Furniture enquiry · Quotation sent</strong><br>Owner: sales desk<br>Next action: call Thursday to confirm finish and delivery date.</p></details>
         </article>
         <article class="project">
           <p class="eyebrow">Schools and coaching institutes</p>
           <h3>Fee reminders and parent updates</h3>
           <p>I built a workflow to send due-date reminders, help staff follow up on fees, and share marks directly with parents. Teachers and parents can use those updates to discuss student progress.</p>
+          <details class="workflow"><summary>See sample parent messages</summary><p>Fee reminder: “Your July instalment is due on 10 July. If you have already paid, please share the receipt with the office.”</p><p>Progress update: “The latest maths assessment score is 18/25. Your child did well in algebra. We’ll review fractions together next week.”</p></details>
         </article>
+      </div>
+    </section>
+    <section class="wrap work" id="estimate" aria-labelledby="estimate-title">
+      <div class="project estimate">
+        <p class="eyebrow">Drafting time calculator</p>
+        <h2 id="estimate-title">What could your team do with those hours?</h2>
+        <p>Start with two numbers from your workshop. This estimate uses my observed drafting times of about 180 and 10 minutes per drawing. Review, revisions and setup take additional time.</p>
+        <div class="fields">
+          <label>Similar drawings per month<input id="drawings" type="number" min="0" max="100000" step="1" value="12" required></label>
+          <label>Labour cost per hour (₹)<input id="hour-cost" type="number" min="0" max="1000000" step="0.01" value="500" required></label>
+        </div>
+        <p class="estimate-result" id="estimate-result" aria-live="polite"></p>
+        <p>Use the freed hours for another order, a design revision or faster customer replies. Cash savings depend on expenses actually avoided. Extra revenue depends on paid work booked and completed.</p>
+        <button class="button" id="save-estimate" type="button" disabled>Download estimate to share</button>
       </div>
     </section>
     <section class="wrap demo-gallery" id="demos" aria-labelledby="demos-title">
@@ -119,6 +136,7 @@
             <li><strong>Review required</strong><span>Check quantities, taxes and delivery before sending a real quote.</span></li>
           </ol>
         </details>
+        <button class="button" id="save-quote" type="button" disabled>Download sample quote</button>
       </section>
       </div>
     </section>
